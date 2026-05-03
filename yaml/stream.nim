@@ -110,7 +110,7 @@ proc peek*(s: YamlStream): Event {.raises: [YamlStreamError].} =
   if not s.peeked:
     s.cached = s.next()
     s.peeked = true
-  shallowCopy(result, s.cached)
+  result = s.cached
 
 proc `peek=`*(s: YamlStream, value: Event) {.raises: [].} =
   ## Set the next item of the stream. Will replace a previously peeked item,

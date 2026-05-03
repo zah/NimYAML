@@ -141,7 +141,7 @@ proc composeNode(s: var YamlStream, tagLib: TagLibrary,
       c.refs[target] = (tag: yamlTag(YamlNode), p: cast[pointer](result))
 
   var start: Event
-  shallowCopy(start, s.next())
+  start = s.next()
   new(result)
   try:
     case start.kind
@@ -169,7 +169,7 @@ proc composeNode(s: var YamlStream, tagLib: TagLibrary,
     of yamlScalar:
       result = YamlNode(tag: $start.scalarProperties.tag,
                         kind: yScalar)
-      shallowCopy(result.content, start.scalarContent)
+      result.content = start.scalarContent
       addAnchor(c, start.scalarProperties.anchor)
     of yamlAlias:
       result = cast[YamlNode](c.refs[start.aliasTarget].p)
@@ -182,7 +182,7 @@ proc compose*(s: var YamlStream, tagLib: TagLibrary): YamlDocument
     {.raises: [YamlStreamError, YamlConstructionError].} =
   var context = newConstructionContext()
   var n: Event
-  shallowCopy(n, s.next())
+  n = s.next()
   yAssert n.kind == yamlStartDoc
   result = YamlDocument(root: composeNode(s, tagLib, context))
   n = s.next()

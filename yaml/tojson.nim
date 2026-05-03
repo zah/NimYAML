@@ -66,7 +66,7 @@ proc jsonFromScalar(content: string, tag: Tag): JsonNode
       result = JsonNode(kind: JNull)
     else:
       result = JsonNode(kind: JString)
-      shallowCopy(result.str, content)
+      result.str = content
   except ValueError:
     var e = newException(YamlConstructionError, "Cannot parse numeric value")
     e.parent = getCurrentException()
